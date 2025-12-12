@@ -1,0 +1,333 @@
+
+/* GENERAL (Mobile-first) */
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html {
+    font-size: 16px;
+}
+
+body {
+    margin: 0;
+    background: #f7f7f7;
+    color: #222;
+    line-height: 1.45;
+}
+
+/* Utility */
+.center { text-align: center; }
+
+/*HEADER / NAV */
+/* header: mobile-first - stacked */
+header {
+    background: #333;
+    color: white;
+    padding: 1rem;
+}
+
+header .header-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1.5rem; /* mobile-friendly */
+    letter-spacing: 0.5px;
+}
+
+/* nav: stacked on mobile */
+nav {
+    width: 100%;
+}
+
+nav ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    align-items: center;
+}
+
+nav li { margin: 0; }
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 1rem;
+    padding: 0.4rem 0.6rem;
+    display: inline-block;
+}
+
+/*  MAIN CONTENT */
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+h2 {
+    text-align: center;
+    font-size: 1.25rem;
+    margin-top: 1.5rem;
+}
+
+/* PHOTO BLOCK (Flexbox) */
+.photo-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 0.75rem;
+}
+
+/* Each .photo-box is flexible; min 220px */
+.photo-box {
+    flex: 1 1 220px;
+    min-width: 180px;
+    text-align: center;
+    background: white;
+    padding: 0.6rem;
+    border-radius: 10px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+
+/* Images responsive */
+.photo-box img {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+    transition: transform .25s ease, box-shadow .25s ease;
+    object-fit: cover;
+}
+
+.photo-box img:hover {
+    transform: scale(1.03);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+}
+
+.photo-caption {
+    margin-top: 0.5rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+/* THREE PLAYS */
+.three-plays {
+    position: relative;
+    height: auto;
+    min-height: 140px;
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+    align-items: center;
+}
+
+/* play images - base size for mobile */
+.play-img {
+    width: 100px;           /* mobile default */
+    max-width: 30%;
+    border-radius: 8px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    cursor: pointer;
+    display: block;
+}
+
+/* hover scales image */
+.play-img:hover {
+    transform: scale(1.08);
+    z-index: 3;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* TABLE (responsive) */
+.table-center {
+    width: 100%;
+    margin: 1rem auto;
+}
+
+.table-wrapper {
+    overflow-x: auto; /* allows horizontal scroll on small screens */
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 0.5rem;
+    background: white;
+    min-width: 420px; /* prevent overly squashing columns */
+}
+
+th, td {
+    padding: 0.6rem 0.75rem;
+    border: 1px solid #444;
+    text-align: center;
+    font-size: 0.95rem;
+}
+
+th {
+    background: #333;
+    color: white;
+}
+
+/*  ACHIEVEMENTS (Grid) */
+.achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+}
+
+.achievement-card {
+    background: white;
+    padding: 0.75rem;
+    border-radius: 8px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.04);
+}
+
+/* LISTS */
+ul {
+    font-size: 1rem;
+    margin-left: 1rem;
+    padding-left: 1rem;
+}
+
+/*  FOOTER  */
+footer {
+    background: #333;
+    color: white;
+    padding: 1rem;
+    margin-top: 1.25rem;
+}
+
+footer p { margin: 0; text-align: center; font-size: 0.95rem; }
+
+/*  FORMS  */
+.form-block {
+    background: white;
+    padding: 0.75rem;
+    border-radius: 8px;
+    margin: 0.75rem 0;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.04);
+}
+
+.form-block label { display:block; margin-top:0.5rem; font-weight:600; }
+.form-block input,
+.form-block textarea,
+.form-block button {
+    width: 100%;
+    padding: 0.5rem;
+    margin-top: 0.3rem;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+}
+
+.form-block button {
+    background: #333;
+    color: white;
+    border: none;
+    cursor: pointer;
+    margin-top: 0.75rem;
+}
+
+/* MEDIA QUERIES (Desktop enhancements) */
+
+/* Tablet and up */
+@media (min-width: 600px) {
+    header h1 { font-size: 1.75rem; }
+    nav ul { flex-direction: row; justify-content: center; gap: 1rem; }
+    .photo-box { padding: 1rem; }
+    .play-img { width: 130px; } /* slightly larger on tablets */
+}
+
+/* Desktop - change header layout to row and position plays closer & larger */
+@media (min-width: 900px) {
+    header .header-inner {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    header h1 { font-size: 2rem; }
+
+    /* navigation centered on desktop */
+    nav ul {
+        justify-content: center;
+    }
+
+    main { padding: 1.5rem; }
+
+    /* Make container taller so absolute-positioned images have space */
+    .three-plays {
+        position: relative;
+        min-height: 240px;   /* enough vertical space for overlap */
+        display: block;      /* allow absolutely positioned links inside */
+    }
+
+    /* Position each link absolutely around center — keeps images closer and proportional */
+    .three-plays a {
+        position: absolute;
+        top: 30px;           /* baseline top for all images (tweakable) */
+        left: 50%;
+        transform: translateX(-50%); /* anchors centered by default */
+        display: block;
+        text-decoration: none;
+    }
+
+    /* Larger images on desktop for better visibility */
+    .three-plays .play-img {
+        width: 160px;        /* desktop size */
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    /* Offsets relative to center (move images left/center/right) */
+    .three-plays .img1 {
+        left: calc(50% - 170px); /* left image */
+        top: 20px;
+        z-index: 2;
+    }
+    .three-plays .img2 {
+        left: 50%;             /* center image */
+        top: 50px;
+        transform: translateX(-50%);
+        z-index: 3;
+    }
+    .three-plays .img3 {
+        left: calc(50% + 170px); /* right image */
+        top: 80px;
+        z-index: 2;
+    }
+
+    /* Hover effect scales image but doesn't affect anchor positioning */
+    .three-plays .play-img:hover {
+        transform: scale(1.12);
+        z-index: 10;
+        box-shadow: 0 12px 30px rgba(0,0,0,0.18);
+    }
+}
+
+/* Large desktop */
+@media (min-width: 1200px) {
+    header h1 { font-size: 2.25rem; }
+    main { max-width: 1200px; }
+    .three-plays .play-img { width: 180px; }
+}
+
+/* Minor tweaks for very small screens */
+@media (max-width: 360px) {
+    header h1 { font-size: 1.2rem; }
+    nav a { font-size: 0.9rem; padding: 0.25rem 0.4rem; }
+    .photo-caption { font-size: 0.9rem; }
+}

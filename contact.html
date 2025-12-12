@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Контакти</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+<header>
+    <div class="header-inner">
+        <h1 class="center">Контакти</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">На головну</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main>
+
+<!-- ВХІД -->
+<section class="form-block" id="loginBlock">
+    <h2 class="center">Вхід</h2>
+
+    <form id="loginForm">
+        <label for="loginEmail">Email:</label>
+        <input type="email" id="loginEmail" required>
+
+        <label for="loginPass">Пароль:</label>
+        <input type="password" id="loginPass" required>
+
+        <button type="submit">Увійти</button>
+    </form>
+
+    <p class="center">
+        Немає акаунта?
+        <a href="#" id="openRegister">Зареєструватися</a>
+    </p>
+</section>
+
+<!-- РЕЄСТРАЦІЯ -->
+<section class="form-block" id="registerBlock" style="display:none;">
+    <h2 class="center">Реєстрація</h2>
+
+    <form id="registerForm">
+        <label for="regName">Ім’я:</label>
+        <input type="text" id="regName" required>
+
+        <label for="regEmail">Email:</label>
+        <input type="email" id="regEmail" required>
+
+        <label for="regPass">Пароль:</label>
+        <input type="password" id="regPass" required>
+
+        <label for="regAge">Вік:</label>
+        <input type="number" id="regAge" min="1" max="120" required>
+
+        <fieldset style="border:1px solid #aaa; padding:10px; border-radius:10px;">
+            <legend>Стать:</legend>
+
+            <input type="radio" name="gender" id="gM" value="Чоловіча" required>
+            <label for="gM">Чоловіча</label><br>
+
+            <input type="radio" name="gender" id="gF" value="Жіноча">
+            <label for="gF">Жіноча</label><br>
+
+            <input type="radio" name="gender" id="gO" value="Інше">
+            <label for="gO">Інше</label>
+        </fieldset>
+
+        <button type="submit">Зареєструватися</button>
+    </form>
+
+    <p class="center">
+        Вже маєте акаунт?
+        <a href="#" id="openLogin">Увійти</a>
+    </p>
+</section>
+
+<!-- ЗВОРОТНИЙ ЗВ’ЯЗОК -->
+<section class="form-block">
+    <h2 class="center">Зворотній зв’язок</h2>
+
+    <form id="feedbackForm">
+        <label for="feedbackMsg">Ваше повідомлення:</label>
+        <textarea id="feedbackMsg" required></textarea>
+
+        <button type="submit" id="sendBtn" disabled>Надіслати</button>
+
+        <p id="needLogin" style="color:red; text-align:center;">
+            Для надсилання повідомлення потрібно увійти
+        </p>
+    </form>
+</section>
+
+</main>
+
+<footer>
+    <p class="center">© 2025. Контактна форма сайту про Шекспіра.</p>
+</footer>
+
+<script>
+/* ======= Безпечне отримання елементів ======= */
+const loginBlock = document.getElementById("loginBlock");
+const registerBlock = document.getElementById("registerBlock");
+
+const openRegister = document.getElementById("openRegister");
+const openLogin = document.getElementById("openLogin");
+
+const registerForm = document.getElementById("registerForm");
+const loginForm = document.getElementById("loginForm");
+const feedbackForm = document.getElementById("feedbackForm");
+
+const regName = document.getElementById("regName");
+const regEmail = document.getElementById("regEmail");
+const regPass = document.getElementById("regPass");
+const regAge = document.getElementById("regAge");
+
+const loginEmail = document.getElementById("loginEmail");
+const loginPass = document.getElementById("loginPass");
+
+const sendBtn = document.getElementById("sendBtn");
+const needLogin = document.getElementById("needLogin");
+
+/* ======= Перемикання блоків ======= */
+if (openRegister) openRegister.addEventListener('click', (e) => {
+    e.preventDefault();
+    if (loginBlock) loginBlock.style.display = "none";
+    if (registerBlock) registerBlock.style.display = "block";
+});
+
+if (openLogin) openLogin.addEventListener('click', (e) => {
+    e.preventDefault();
+    if (registerBlock) registerBlock.style.display = "none";
+    if (loginBlock) loginBlock.style.display = "block";
+});
+
+/* ======= Реєстрація (збереження в localStorage) ======= */
+if (registerForm) registerForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    // Валідація — прості перевірки
+    if (!regEmail.value || !regPass.value || !regName.value) {
+        alert("Будь ласка, заповніть всі обов'язкові поля.");
+        return;
+    }
+    localStorage.setItem("email", regEmail.value);
+    localStorage.setItem("pass", regPass.value);
+    localStorage.setItem("name", regName.value);
+    localStorage.setItem("age", regAge.value || '');
+    const genderElem = document.querySelector('input[name="gender"]:checked');
+    localStorage.setItem("gender", genderElem ? genderElem.value : '');
+    alert("Реєстрація успішна!");
+    // Показати форму входу
+    if (registerBlock) registerBlock.style.display = "none";
+    if (loginBlock) loginBlock.style.display = "block";
+});
+
+/* ======= Вхід ======= */
+if (loginForm) loginForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const storedEmail = localStorage.getItem("email");
+    const storedPass = localStorage.getItem("pass");
+    if (loginEmail.value === storedEmail && loginPass.value === storedPass) {
+        alert("Вхід успішний!");
+        if (sendBtn) sendBtn.disabled = false;
+        if (needLogin) needLogin.style.display = "none";
+        if (loginBlock) loginBlock.style.display = "none";
+    } else {
+        alert("Невірні дані!");
+    }
+});
+
+/* ======= Відправлення повідомлення ======= */
+if (feedbackForm) feedbackForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (sendBtn.disabled) {
+        alert("Ви маєте увійти, щоб надіслати повідомлення.");
+        return;
+    }
+    alert("Ваше повідомлення надіслано! Дякуємо.");
+    feedbackForm.reset();
+});
+</script>
+
+</body>
+</html>
